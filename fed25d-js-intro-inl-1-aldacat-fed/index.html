@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FED25D | Inlämningsuppgift 1</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=shopping_cart"
+    />
+  </head>
+
+  <body>
+    <header>
+      <h1>Nordic Haven</h1>
+    </header>
+
+    <main>
+      <span class="material-symbols-outlined"> shopping_cart </span>
+      <section id="cart"></section>
+      <p id="total">Totalt: 0 kr</p>
+
+      <!-- FILTER -->
+      <section>
+        <button data-category="Elektronik">Elektronik</button>
+        <button data-category="Hem">Hem</button>
+        <button data-category="Accessoarer">Accessoarer</button>
+        <button id="showAll">Visa alla</button>
+      </section>
+
+      <!-- SORTERING -->
+      <section>
+        <label for="sort">Sortera produkter:</label>
+        <select id="sort">
+          <option value="">Välj</option>
+          <option value="name">Namn</option>
+          <option value="price">Pris</option>
+          <option value="rating">Rating</option>
+          <option value="category">Kategori</option>
+        </select>
+      </section>
+
+      <!-- PRODUKTER -->
+      <section id="products"></section>
+    </main>
+
+    <footer>
+      <form id="orderForm" novalidate>
+        <fieldset>
+          <legend>Kunduppgifter</legend>
+
+          <label>
+            Förnamn
+            <input type="text" id="firstName" required />
+            <span class="error-text"></span>
+          </label>
+
+          <label>
+            Efternamn
+            <input type="text" id="lastName" required />
+            <span class="error-text"></span>
+          </label>
+
+          <label>
+            Adress
+            <input type="text" id="address" required />
+            <span class="error-text"></span>
+          </label>
+
+          <label>
+            Postnummer
+            <input type="text" id="zip" required />
+            <span class="error-text"></span>
+          </label>
+
+          <label>
+            Postort
+            <input type="text" id="city" required />
+            <span class="error-text"></span>
+          </label>
+
+          <label>
+            Portkod
+            <input type="text" id="doorCode" />
+          </label>
+
+          <label>
+            Mobilnummer
+            <input type="tel" id="phone" required />
+            <span class="error-text"></span>
+          </label>
+
+          <label>
+            E-post
+            <input type="email" id="email" required />
+            <span class="error-text"></span>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Betalning</legend>
+
+          <label>
+            <input type="radio" name="payment" value="card" checked />
+            Kort
+          </label>
+
+          <label>
+            <input type="radio" name="payment" value="invoice" />
+            Faktura
+          </label>
+
+          <div id="cardFields">
+            <input type="text" placeholder="Kortnummer" />
+            <input type="text" placeholder="MM/ÅÅ" />
+            <input type="text" placeholder="CVC" />
+          </div>
+
+          <div id="invoiceFields" hidden>
+            <label>
+              Personnummer
+              <input
+                type="text"
+                placeholder="
+              ÅÅMMDD-XXXX"
+                id="ssn"
+              />
+              <span class="error-text"></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <label>
+          <input type="checkbox" id="gdpr" />
+          Jag godkänner behandling av personuppgifter
+        </label>
+
+        <label>
+          <input type="checkbox" id="newsletter" checked />
+          Jag vill ha nyhetsbrev
+        </label>
+
+        <label>
+          Rabattkod
+          <input type="text" id="discountCode" />
+        </label>
+
+        <button type="submit" id="submitBtn" disabled>Beställ</button>
+        <button type="button" id="resetBtn">Rensa beställning</button>
+      </form>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

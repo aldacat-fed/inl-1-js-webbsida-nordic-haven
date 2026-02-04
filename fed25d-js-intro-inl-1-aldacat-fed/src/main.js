@@ -12,7 +12,6 @@ const products = [
     rating: 4.6,
     category: "Elektronik",
     image: "./img/horlurar.jpg", 
-    
   },
   {
     id: 2,
